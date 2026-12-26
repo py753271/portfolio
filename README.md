@@ -1,2 +1,5 @@
-# portfolio
-Pradeep Yadav | AI automation, API integrations, backend development and project portfolio.
+# Pradeep Yadav | Portfolio
+
+Professional portfolio of Pradeep Yadav.
+
+[View portfolio](https://py753271.github.io/portfolio/)

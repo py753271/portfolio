@@ -82,11 +82,26 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:white;color:#000;font-size:11pt}.wrap{width:100%}header,footer,.actions,.skip{display:none}.hero{padding:15px 0;gap:15px}section{padding:18px 0}.project-grid{gap:10px}.project{break-inside:avoid;padding:14px}.flow{background:white}.contact{display:none}a{color:black}}
 .demo-logins{width:100%;font-size:13px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.demo-logins summary{font-weight:650;color:var(--ink,#303030);cursor:pointer;padding:8px 0}.demo-logins p{font-size:13px;margin:6px 0 10px}.demo-logins dl{margin:8px 0}.demo-logins dt{font-weight:650;color:var(--ink,#303030);margin-top:10px}.demo-logins dd{margin:3px 0 8px;line-height:1.65}.demo-logins code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink,#303030)}
+
+/* Persistent section navigation. Measured offset keeps anchor headings visible. */
+:root{--nav-height:79px}
+html{scroll-padding-top:calc(var(--nav-height) + 12px)}
+header{position:sticky;top:0;z-index:100;background:var(--canvas);border-bottom:1px solid var(--line)}
+.skip{position:fixed;z-index:110}
+@media(max-width:840px){:root{--nav-height:100px}}
+@media(max-width:620px){
+  :root{--nav-height:136px}
+  .topbar{min-height:0;display:block;padding:6px 0 4px}
+  .brand{min-height:32px}
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;margin-top:2px}
+  nav a{min-height:44px;justify-content:center;text-align:center;line-height:1.25;padding:4px 0;white-space:nowrap}
+}
+@media print{header{position:static}}
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header id="top"><div class="wrap topbar">
+<header><div class="wrap topbar">
 <a class="brand" href="#top">Pradeep Yadav</a>
 <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Socials</a></nav>
 </div></header>
@@ -145,13 +160,13 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 <div class="project-bottom"><a class="button primary" href="https://trade-journey-trading-journal-web.vercel.app/">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/py753271/trade-journey-trading-journal">Repository <span aria-hidden="true">↗</span></a><a href="https://github.com/py753271/trade-journey-trading-journal/releases/tag/v1.7">Release v1.7 <span aria-hidden="true">↗</span></a></div>
 </article>
 <article class="project">
-<div class="project-meta"><span class="cat">05 / School management</span><span class="tag">Demo</span></div>
+<div class="project-meta"><span class="cat">05 / School management</span><span class="tag">Open source · v0.2.2</span></div>
 <h3>School Portal</h3>
 <p>A mobile-first school management application for classes 1–12, built to bring everyday school administration and academic records into one place.</p>
 <p class="detail"><strong>How it works:</strong> Principals manage staff, classes, student records and school notices. Teachers record attendance, publish assignments and marks, and view class progress. Students view their own attendance, assignments, results and notices. The core features work independently of optional AI assistance.</p>
 <div class="flow" aria-hidden="true"><span class="node">Principal</span><span class="arrow">→</span><span class="node">Teacher</span><span class="arrow">→</span><span class="node">Student</span></div>
 <ul class="stack" aria-label="Tools"><li>Node.js</li><li>SQLite</li><li>JavaScript</li><li>PWA</li></ul>
-<div class="project-bottom"><a class="button primary" href="https://school-portal-presentation-demo.onrender.com/">Live demo <span aria-hidden="true">↗</span></a></div>
+<div class="project-bottom"><a class="button primary" href="https://school-portal-presentation-demo.onrender.com/">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/py753271/school-management-portal">Repository <span aria-hidden="true">↗</span></a><a href="https://github.com/py753271/school-management-portal/releases/tag/v0.2.2">Release v0.2.2 <span aria-hidden="true">↗</span></a></div>
 <details class="demo-logins"><summary>Demo logins</summary><p>School code: <code>DEMO</code></p><dl><dt>Principal</dt><dd>ID: <code>principal</code><br>Password: <code>Demo-SrtrXBws7YAh7YfR!</code></dd><dt>Teacher</dt><dd>ID: <code>teacher</code><br>Password: <code>Demo-tEr52It8DWiryGJL!</code></dd><dt>Student</dt><dd>ID: <code>DEMO-1</code><br>Password: <code>Demo-momtMvZHnOYLd2PG!</code></dd></dl><p>Use sample records only.</p></details>
 </article>
 <article class="project">
@@ -198,4 +213,14 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 </section>
 </main>
 <footer><div class="wrap footer-inner"><span>Pradeep Yadav · Professional portfolio</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(function(){
+  const bar=document.querySelector('header');
+  if(!bar)return;
+  const sync=()=>document.documentElement.style.setProperty('--nav-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+  sync();
+  if('ResizeObserver' in window)new ResizeObserver(sync).observe(bar);
+  window.addEventListener('resize',sync,{passive:true});
+})();
+</script>
 </body></html>

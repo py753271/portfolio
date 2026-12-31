@@ -108,6 +108,11 @@ header{position:sticky;top:0;z-index:100;background:var(--canvas);border-bottom:
   nav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:3px;margin-top:1px}
   nav a{flex:0 1 auto;min-height:44px;padding:4px 0;font-size:clamp(11px,3.15vw,13px)}
 }
+
+/* Align the Experience summary with its contribution list. */
+#experience .section-head{display:block}
+.experience-summary{margin:6px 0 0;padding-left:19px;color:var(--muted);font-size:14px}
+.experience-summary li+li{margin-top:4px}
 </style>
 </head>
 <body id="top">
@@ -199,8 +204,8 @@ header{position:sticky;top:0;z-index:100;background:var(--canvas);border-bottom:
 <div class="media" aria-labelledby="school-media-heading"><h3 id="school-media-heading">School Portal · project visuals</h3><p class="media-intro">Principal dashboard and reports on both screen sizes.</p><div class="media-grid"><figure><div class="media-frame laptop-preview"><video controls playsinline preload="none" poster="assets/school-laptop.png" aria-label="Laptop preview · 10s" src="assets/school-laptop.mp4">Your browser does not support video.</video></div><figcaption><strong>Laptop preview · 10s.</strong> Early design concept. Sample school records.</figcaption></figure><figure><div class="media-frame phone-preview"><video controls playsinline preload="none" poster="assets/school-phone.png" aria-label="Phone preview · 10s" src="assets/school-phone.mp4">Your browser does not support video.</video></div><figcaption><strong>Phone preview · 10s.</strong> Early design concept. Sample school records.</figcaption></figure></div></div>
 </section>
 <section id="experience" aria-labelledby="experience-heading">
-<div class="section-head"><h2 id="experience-heading">Experience</h2><p class="section-note">Practical backend experience</p></div>
-<div class="experience-row"><div><p class="entry-label">Four-month internship</p><h3 class="entry-title">Web Development Intern</h3><p class="entry-company">UptoSkills</p></div>
+<div class="section-head"><h2 id="experience-heading">Experience</h2><ul class="experience-summary"><li>Practical backend experience</li><li>Four-month internship</li></ul></div>
+<div class="experience-row"><div><h3 class="entry-title">Web Development Intern</h3><p class="entry-company">UptoSkills</p></div>
 <ul><li>Contributed to LMS login and authentication workflows.</li><li>Tested backend API endpoints with Postman.</li><li>Coordinated a team of around 8–10 interns, breaking work into tasks, assigning responsibilities and organizing team execution.</li></ul></div>
 </section>
 <section id="education" aria-labelledby="education-heading">

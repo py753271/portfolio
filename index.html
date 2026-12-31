@@ -154,21 +154,23 @@ header{position:sticky;top:0;z-index:100;background:var(--canvas);border-bottom:
 <p class="detail"><strong>Validation:</strong> Six inactive V6 workflows; 5,000-recipient festival and birthday mock runs and 368 additional isolated behavior checks passed.<br>Client-specific live WhatsApp delivery remains to be verified.</p>
 <div class="project-bottom"><a class="button primary" href="https://github.com/py753271/customer-retention-automation">Project showcase <span aria-hidden="true">↗</span></a><a href="customer-retention-workflows.html">Workflow screenshots <span aria-hidden="true">↗</span></a><small>Portfolio case study · commercial source remains private</small></div>
 </article>
-<article class="project">
+<article class="project" id="ai-email-automation">
 <div class="project-meta"><span class="cat">02 / AI workflow</span><span class="tag">Personal project</span></div>
 <h3>AI Email Automation</h3>
-<p>Streamlines incoming email triage and reply preparation while keeping an administrator in control.</p><p class="detail"><strong>How it works:</strong> Classifies emails by rules, saves their details in Airtable and uses AI to draft context-aware replies.<br>Drafts go to an administrator in Slack for review rather than directly to the recipient.</p>
-<div class="flow" aria-hidden="true"><span class="node">Gmail</span><span class="arrow">→</span><span class="node">Classify</span><span class="arrow">→</span><span class="node">Store + draft</span><span class="arrow">→</span><span class="node">Slack review</span></div>
-<ul class="stack" aria-label="Tools"><li>n8n</li><li>AI agents</li><li>Gmail</li><li>Airtable</li><li>Slack</li></ul>
-<div class="project-bottom"><small>Personal automation project · workflow summary</small></div>
+<p>Helps businesses and creators find important opportunities in crowded inboxes and reduce manual reply preparation.</p>
+<p class="detail"><strong>How it works:</strong> Checks unread Gmail messages daily, identifies relevant promotions, collaborations and project opportunities, and records full email threads in Google Sheets.<br>The owner selects an email in Slack, an AI agent drafts a response, and only the owner's final approval allows Gmail to reply.</p>
+<div class="flow" aria-hidden="true"><span class="node">Gmail</span><span class="arrow">→</span><span class="node">Classify</span><span class="arrow">→</span><span class="node">Owner selection</span><span class="arrow">→</span><span class="node">Draft + approval</span><span class="arrow">→</span><span class="node">Reply</span></div>
+<ul class="stack" aria-label="Tools"><li>n8n</li><li>AI agents</li><li>Gmail</li><li>Google Sheets</li><li>Slack</li></ul>
+<div class="project-bottom"><a class="button primary" href="https://github.com/py753271/ai-email-automation">Project showcase <span aria-hidden="true">↗</span></a><a href="ai-email-workflow.html">Workflow screenshot <span aria-hidden="true">↗</span></a><small>Portfolio case study</small></div>
 </article>
-<article class="project">
+<article class="project" id="customer-feedback">
 <div class="project-meta"><span class="cat">03 / AI workflow</span><span class="tag">Personal project</span></div>
 <h3>Customer Feedback Automation</h3>
-<p>Automates feedback classification and response routing so complaints receive human attention.</p><p class="detail"><strong>How it works:</strong> Classifies submitted feedback as complaints, compliments or suggestions.<br>Sends tailored Gmail responses based on the category and routes complaints to Slack for human review.</p>
-<div class="flow" aria-hidden="true"><span class="node">Feedback</span><span class="arrow">→</span><span class="node">Classify</span><span class="arrow">→</span><span class="node">Gmail / Slack</span></div>
-<ul class="stack" aria-label="Tools"><li>n8n</li><li>AI agents</li><li>Gmail</li><li>Slack</li></ul>
-<div class="project-bottom"><small>Personal automation project · workflow summary</small></div>
+<p>Helps businesses respond to customer feedback and route concerns, praise and feature requests to the right team.</p>
+<p class="detail"><strong>How it works:</strong> Collects feedback through a form, saves submissions in Google Sheets and uses an AI agent to identify every applicable category.<br>Sends one personalized Gmail response and routes complaints to support, compliments to the owner and suggestions to developers via Slack, including mixed feedback.</p>
+<div class="flow" aria-hidden="true"><span class="node">Feedback form</span><span class="arrow">→</span><span class="node">Save + classify</span><span class="arrow">→</span><span class="node">Personalized reply</span><span class="arrow">→</span><span class="node">Team routing</span></div>
+<ul class="stack" aria-label="Tools"><li>n8n</li><li>AI agents</li><li>Gmail</li><li>Google Sheets</li><li>Slack</li></ul>
+<div class="project-bottom"><a class="button primary" href="https://github.com/py753271/customer-feedback-automation">Project showcase <span aria-hidden="true">↗</span></a><a href="customer-feedback-workflow.html">Workflow screenshot <span aria-hidden="true">↗</span></a><small>Portfolio case study</small></div>
 </article>
 <article class="project">
 <div class="project-meta"><span class="cat">04 / Application</span><span class="tag">Open source · v1.7</span></div>
